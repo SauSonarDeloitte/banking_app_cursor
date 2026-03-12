@@ -1,39 +1,26 @@
-import 'package:flutter/foundation.dart';
+import 'package:talker/talker.dart';
 
-/// Simple app logger; in production can be wired to crash reporting.
+import '../../app/service_locator.dart';
+
+/// Thin wrapper around the shared [Talker] instance.
 class AppLogger {
+  static Talker get _talker => sl<Talker>();
+
   static void debug(String message, [Object? error, StackTrace? stackTrace]) {
-    if (kDebugMode) {
-      // ignore: avoid_print
-      print('[DEBUG] $message');
-      if (error != null) {
-        // ignore: avoid_print
-        print(error);
-        if (stackTrace != null) {
-          // ignore: avoid_print
-          print(stackTrace);
-        }
-      }
+    _talker.debug(message);
+    if (error != null) {
+      _talker.handle(error, stackTrace);
     }
   }
 
   static void info(String message) {
-    if (kDebugMode) {
-      // ignore: avoid_print
-      print('[INFO] $message');
-    }
+    _talker.info(message);
   }
 
   static void error(String message, [Object? error, StackTrace? stackTrace]) {
-    // ignore: avoid_print
-    print('[ERROR] $message');
+    _talker.error(message);
     if (error != null) {
-      // ignore: avoid_print
-      print(error);
-      if (stackTrace != null) {
-        // ignore: avoid_print
-        print(stackTrace);
-      }
+      _talker.handle(error, stackTrace);
     }
   }
 }

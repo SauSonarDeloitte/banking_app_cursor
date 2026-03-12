@@ -1,4 +1,5 @@
 import 'package:get_it/get_it.dart';
+import 'package:talker/talker.dart';
 
 import '../core/network/dio_client.dart';
 import '../core/config/app_config.dart';
@@ -24,7 +25,8 @@ final GetIt sl = GetIt.instance;
 Future<void> setupLocator() async {
   // Core
   sl.registerLazySingleton<AppConfig>(() => AppConfig());
-  sl.registerLazySingleton<DioClient>(() => DioClient(sl<AppConfig>()));
+  sl.registerLazySingleton<Talker>(() => Talker());
+  sl.registerLazySingleton<DioClient>(() => DioClient(sl<AppConfig>(), sl<Talker>()));
   sl.registerLazySingleton<MockBankStore>(() => MockBankStore());
 
   // Auth

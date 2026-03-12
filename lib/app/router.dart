@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:talker_flutter/talker_flutter.dart';
 
 import 'service_locator.dart';
 import '../core/helpers/go_router_refresh_stream.dart';
@@ -65,8 +66,17 @@ GoRouter createRouter() {
               child: BillPaymentsScreen(),
             ),
           ),
+          GoRoute(
+            path: '/logs',
+            pageBuilder: (context, state) => NoTransitionPage(
+              child: TalkerScreen(
+                talker: sl(),
+              ),
+            ),
+          ),
         ],
       ),
     ],
+    observers: [TalkerRouteObserver(sl<Talker>())]
   );
 }

@@ -1,6 +1,8 @@
+import 'package:banking_app_cursor/app/service_locator.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:talker_flutter/talker_flutter.dart';
 
 import '../cubit/auth_cubit.dart';
 
@@ -89,6 +91,16 @@ class _LoginScreenState extends State<LoginScreen> {
             ],
           ),
         ),
+      ),
+      bottomNavigationBar: MaterialButton(
+        child: Text("Talker"),
+        onPressed: (){
+          Navigator.of(context).push(
+            MaterialPageRoute(
+              builder: (context) => TalkerScreen(talker: sl<Talker>()),
+            )
+          );
+        },
       ),
     );
   }
